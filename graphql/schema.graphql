@@ -1,0 +1,28 @@
+type Author {
+    id: ID!
+    name: String!
+    bio: String
+    books: [Book!]! @hasMany
+}
+
+type Category{
+    id: ID!
+    name: String!
+    books: [Book!]! @hasMany
+}
+
+type Book{
+    id: ID!
+    title: String!
+    description: String!
+    published_year: Int!
+    author: Author! @belongsTo
+    category: Category! @belongsTo
+}
+
+type Query{
+    books: [Book!]! @all
+    authors: [Author!]! @all
+    categories: [Category!] @all
+    book(id: ID! @eq): Book @find
+}
